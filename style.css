@@ -1,0 +1,129 @@
+/* 1. Genel Ayarlar ve Sıfırlamalar */
+* {
+    /* Kutu modelini değiştirir. Artık bir elemanın 'width' (genişlik) değeri,
+       padding (iç boşluk) ve border'ı (çerçeve) da kapsar. 
+       Bu, hizalama yapmayı ÇOK kolaylaştırır.
+    */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #141414; /* Koyu bir arka plan */
+    color: #ffffff; /* Beyaz metin */
+}
+
+/* 2. Header (Başlık ve Arama Çubuğu) */
+header {
+    display: flex; /* İçindeki elemanları (logo ve form) yan yana getirir */
+    justify-content: space-between; /* Aralarına maksimum boşluk koyar */
+    align-items: center; /* Dikey olarak ortalar */
+    padding: 1.5rem 3rem; /* Üst/alt 1.5rem, sağ/sol 3rem boşluk */
+    background-color: #0c0c0c; /* Arka plandan biraz daha koyu bir başlık */
+    border-bottom: 1px solid #333; /* İnce bir alt çizgi */
+}
+
+header h1 a {
+    color: #e50914; /* İkonik bir kırmızı tonu */
+    text-decoration: none; /* Link alt çizgisini kaldır */
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+#search-form {
+    display: flex; /* Arama kutusu ve butonu yan yana getir */
+}
+
+#search-input {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #333;
+    border-radius: 4px 0 0 4px; /* Sadece sol kenarları yuvarla */
+    background-color: #222;
+    color: #fff;
+    outline: none; /* Tıklayınca çıkan mavi çerçeveyi kaldır */
+}
+
+#search-form button {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0 4px 4px 0; /* Sadece sağ kenarları yuvarla */
+    background-color: #e50914; /* Başlıkla aynı kırmızı */
+    color: white;
+    font-weight: bold;
+    cursor: pointer; /* Üzerine gelince el işareti çıksın */
+    transition: background-color 0.2s; /* Renk değişimi için yumuşak geçiş */
+}
+
+#search-form button:hover {
+    background-color: #f40612; /* Üzerine gelince biraz daha parlak kırmızı */
+}
+
+/* 3. Ana İçerik (Filmlerin Listeleneceği Alan) */
+main {
+    padding: 2rem 3rem; /* Header ile aynı yan boşluklar */
+}
+
+#movies-container {
+    display: grid;
+    /* SİHİRLİ SATIR: Burası filmleri yan yana dizer.
+       'repeat(auto-fill, ...)' : Ekrana sığdığı kadar sütun oluştur.
+       'minmax(200px, 1fr)' : Her sütun en az 200px olsun, ama yer varsa
+                             kalan boşluğu eşit olarak (1fr) paylaşsınlar.
+       Bu, tek satırla 'responsive' (mobil uyumlu) bir grid oluşturur.
+    */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem; /* Kartlar arasındaki boşluk (yatay ve dikey) */
+}
+
+/* 4. Film Kartı Stilleri (HTML'deki Örnek Kartı Güzelleştirme) */
+.movie-card {
+    background-color: #222;
+    border-radius: 8px;
+    overflow: hidden; /* Taşan resimlerin yuvarlak kenarları bozmasını engeller */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Güzel bir gölge */
+    cursor: pointer;
+    transition: transform 0.2s ease-out; /* Büyüme efekti için yumuşak geçiş */
+}
+
+.movie-card:hover {
+    transform: scale(1.05); /* Kartın üzerine gelince %5 büyüsün */
+}
+
+.movie-card img {
+    width: 100%; /* Resim, kartın genişliğine tam otursun */
+    height: auto; /* Yüksekliği otomatik ayarla (en-boy oranı korunsun) */
+    display: block; /* Resimlerin altındaki istenmeyen boşluğu kaldırır */
+}
+
+.movie-info {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.movie-info h3 {
+    font-size: 1rem;
+    /* Uzun film isimleri için: 
+       Eğer isim sığmazsa sonuna ... (üç nokta) koy */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 0.5rem; /* Puan ile arasına boşluk koy */
+}
+
+.movie-info .rating {
+    background-color: #0c0c0c;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    /* Puanlara göre renk (opsiyonel ama güzel görünür) */
+    /* color: #4CAF50; */ /* Yeşil */
+    /* color: #FFC107; */ /* Sarı */
+    /* color: #F44336; */ /* Kırmızı */
+}
